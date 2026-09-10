@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for the PageStar browser extension.">
+  <meta name="color-scheme" content="light dark">
+  <title>PageStar Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f7f8fa;
+      --surface: #ffffff;
+      --text: #202124;
+      --muted: #60646c;
+      --border: #dfe2e7;
+      --accent: #315bd6;
+      --notice: #eef3ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #15171a;
+        --surface: #1d2024;
+        --text: #f2f3f5;
+        --muted: #b4b8c0;
+        --border: #383d45;
+        --accent: #8eabff;
+        --notice: #202b48;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(860px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: clamp(24px, 5vw, 56px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgb(0 0 0 / 8%);
+    }
+
+    h1, h2 { line-height: 1.25; }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { margin-top: 2.2rem; font-size: 1.35rem; }
+    p, li { max-width: 76ch; }
+    a { color: var(--accent); }
+    .subtitle, .effective-date { color: var(--muted); }
+    .subtitle { margin: 0; font-size: 1.08rem; }
+    .effective-date { margin: 4px 0 24px; }
+    .summary {
+      margin: 28px 0;
+      padding: 18px 20px;
+      background: var(--notice);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+    nav a {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    section + section {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    code {
+      padding: 0.12em 0.35em;
+      background: var(--background);
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PageStar Privacy Policy</h1>
+      <p class="subtitle">Privacy information for the PageStar browser extension</p>
+      <p class="effective-date">Effective date: September 10, 2026</p>
+      <nav aria-label="Language">
+        <a href="#english" lang="en">English</a>
+        <a href="#chinese" lang="zh-CN">中文</a>
+      </nav>
+    </header>
+
+    <section id="english" lang="en">
+      <div class="summary">
+        PageStar is local-first. The developer operates no PageStar account,
+        analytics, advertising, or data-collection server. Optional remote sync
+        only uses a destination configured and approved by the user.
+      </div>
+
+      <p>PageStar is a browser extension for Firefox, Google Chrome, and Microsoft Edge that saves page markers, notes, excerpts, image annotations, tags, and related page metadata.</p>
+
+      <h2>Data stored by the extension</h2>
+      <p>PageStar can store the following data in the browser's extension profile:</p>
+      <ul>
+        <li>Page URLs, titles, stars, notes, tags, folders, and ordering metadata.</li>
+        <li>Saved text excerpts, image excerpts, annotations, sticky-note content, positions, sizes, and timestamps.</li>
+        <li>Extension preferences, URL-normalization rules, export state, and local recovery points.</li>
+        <li>If remote sync is configured: the WebDAV URL and credentials, or the GitHub Gist ID, filename, and token.</li>
+      </ul>
+      <p>Saved page content and remote-sync credentials are stored locally. General extension preferences use the browser's <code>storage.sync</code> API. Depending on the browser and the user's account settings, Firefox, Chrome, or Edge may synchronize those preferences through the user's browser account under the browser provider's terms. Page content, image data, remote-sync credentials, recovery points, and encryption keys are not placed in <code>storage.sync</code> by PageStar.</p>
+
+      <h2>When data is transmitted</h2>
+      <p>PageStar does not transmit saved content to a server operated by the developer. Network transmission occurs only in these cases:</p>
+      <ol>
+        <li><strong>User-enabled remote sync.</strong> When the user enables WebDAV or GitHub Gist sync and grants the applicable data-transmission consent, PageStar sends a snapshot to the destination chosen by the user. Firefox uses its built-in data-collection permission prompt. Chrome and Edge use PageStar's in-product approval dialog before any remote-sync request. The snapshot can include page URLs and titles, saved excerpts and images, notes, tags, page interaction metadata, extension settings selected for sync, a random device identifier, and synchronization metadata. New sync profiles default to client-side end-to-end encryption; legacy profiles remain plaintext unless the user explicitly migrates them. Authentication information is sent only to the configured provider as needed to authenticate the request. WebDAV endpoints must use HTTPS. GitHub Gist requests use the GitHub HTTPS API; when the API truncates embedded file content, PageStar downloads the complete file from a validated HTTPS URL on <code>gist.githubusercontent.com</code> without forwarding the GitHub token.</li>
+        <li><strong>Page and PDF handling.</strong> PageStar may request the current or a saved page URL to identify a PDF or recover a missing page title. Such a request goes to that page's own server and may include cookies that the browser would normally send to that site.</li>
+      </ol>
+      <p>The destination services process requests under their own policies. GitHub Gist is governed by GitHub's privacy terms, and a user-provided WebDAV service by that service's operator.</p>
+
+      <h2>Permissions and user control</h2>
+      <p>Local marking, notes, search, overview, import, and export work without granting remote-sync data permissions.</p>
+      <p>Remote sync is off by default. Firefox displays its data-transmission permission request when the user first enables it; Chrome and Edge display PageStar's detailed approval dialog. If consent is declined or later revoked, PageStar blocks manual and automatic remote-sync network access and disables the saved sync schedule. Users can also turn off sync, remove local sync profiles and credentials, delete individual records and recovery points, clear PageStar data, or uninstall the extension.</p>
+      <p>PageStar declares private/incognito browsing as not allowed in Firefox, Chrome, and Edge.</p>
+
+      <h2>Retention and deletion</h2>
+      <p>Local records remain until the user deletes them, clears the extension's data, or removes the extension. Local recovery points are limited by count and size and can be deleted from PageStar settings.</p>
+      <p>Removing a local remote-sync profile does not delete a snapshot already stored by a third-party WebDAV or GitHub service. The user must delete that remote file or Gist through the selected provider. Retention of browser-synchronized preferences and third-party remote data is controlled by the respective service.</p>
+
+      <h2>Sharing, sale, analytics, and advertising</h2>
+      <p>The developer does not sell PageStar data, use it for advertising, build browsing profiles, or operate analytics or telemetry collection. PageStar shares data only with the destination selected by the user or with the page services described above to provide the requested feature. Access to personal or sensitive user data is limited to providing and improving PageStar's single user-facing purpose. The developer does not transfer it for advertising, creditworthiness, lending, or unrelated purposes, and does not permit humans to read it except where the user gives specific consent for support, where required for security or law, or where data has been aggregated and anonymized for internal operations.</p>
+
+      <h2>Security</h2>
+      <p>Remote synchronization uses HTTPS. When end-to-end encryption is enabled, PageStar encrypts snapshot content on the client with AES-256-GCM; the password and recovery key are not uploaded. Encryption does not hide file size, timestamps, account metadata, or sync frequency, and it does not protect an already compromised unlocked device. Remote credentials are excluded from PageStar backup and synchronization snapshots. PageStar validates downloaded snapshots before import and maintains local recovery points for supported sync operations. No software can guarantee absolute security; users should protect their browser profile, browser-sync account, sync password, recovery key, and remote-provider credentials.</p>
+
+      <h2>Changes and contact</h2>
+      <p>Material changes to this policy will be published with a new effective date. Questions or privacy requests can be sent to <a href="mailto:yingfc5000@outlook.com">yingfc5000@outlook.com</a>.</p>
+    </section>
+
+    <section id="chinese" lang="zh-CN">
+      <h1>PageStar 隐私政策</h1>
+      <p class="effective-date">生效日期：2026 年 9 月 10 日</p>
+      <div class="summary">
+        PageStar 采用本地优先设计。开发者不运营 PageStar 账户、分析、广告或数据收集服务器。可选远程同步仅使用用户自行配置并明确授权的目标服务。
+      </div>
+
+      <p>PageStar 是一款适用于 Firefox、Google Chrome 和 Microsoft Edge 的浏览器扩展，用于保存页面标记、便签、网页摘录、图片标注、标签及相关页面元数据。</p>
+
+      <h2>扩展保存的数据</h2>
+      <p>PageStar 可在浏览器的扩展配置中保存：</p>
+      <ul>
+        <li>页面地址、标题、星标、笔记、标签、文件夹和排序信息。</li>
+        <li>文本摘录、图片摘录与标注、便签内容、位置、大小和时间戳。</li>
+        <li>扩展设置、URL 规范化规则、导出状态和本地恢复点。</li>
+        <li>配置远程同步时的 WebDAV 地址与凭据，或 GitHub Gist ID、文件名与 Token。</li>
+      </ul>
+      <p>页面内容和远程同步凭据保存在本机。一般扩展设置使用浏览器的 <code>storage.sync</code> API；根据浏览器及用户的账户设置，Firefox、Chrome 或 Edge 可能依照相应浏览器服务商的条款，通过用户的浏览器账户同步这些偏好。PageStar 不会把页面内容、图片数据、远程同步凭据、本地恢复点或加密密钥写入 <code>storage.sync</code>。</p>
+
+      <h2>数据何时会被传输</h2>
+      <p>PageStar 不会把保存的数据发送到开发者运营的服务器。仅在以下情况下发生网络传输：</p>
+      <ol>
+        <li><strong>用户启用远程同步。</strong> 用户配置 WebDAV 或 GitHub Gist 并授予相应的数据传输同意后，PageStar 会向用户选择的目标发送同步快照。Firefox 使用浏览器内建的数据收集权限提示；Chrome 和 Edge 会在首次远程同步请求前显示 PageStar 应用内授权对话框。快照可能包含页面地址与标题、摘录与图片、便签、标签、页面交互元数据、用户选择同步的扩展设置、随机设备标识和同步元数据。新建同步配置默认使用客户端端到端加密；已有配置保持明文，除非用户显式迁移。认证信息只会在鉴权所需时发送给所配置的服务。WebDAV 必须使用 HTTPS，GitHub Gist 使用 GitHub HTTPS API；当 API 截断内嵌文件内容时，PageStar 会从经过校验的 <code>gist.githubusercontent.com</code> HTTPS 地址下载完整文件，并且不会转发 GitHub Token。</li>
+        <li><strong>页面与 PDF 处理。</strong> PageStar 可能请求当前页面或已保存页面的地址，以识别 PDF 或恢复缺失的页面标题。请求发往该页面自身的服务器，并可能包含浏览器通常会向该网站发送的 Cookie。</li>
+      </ol>
+      <p>目标服务按其自身政策处理请求，包括 GitHub 和用户自行选择的 WebDAV 服务商。</p>
+
+      <h2>权限与用户控制</h2>
+      <p>本地标记、便签、搜索、总览、导入和导出无需授予远程同步数据权限。</p>
+      <p>远程同步默认关闭。用户首次启用时，Firefox 会显示数据传输权限请求，Chrome 和 Edge 会显示 PageStar 的详细应用内授权对话框。若用户拒绝或之后撤销同意，PageStar 会阻止手动及自动远程同步的网络访问，并停用已保存的同步计划。用户还可关闭同步、删除本地同步配置与凭据、删除单条 PageStar 数据及恢复点、清除全部数据或卸载扩展。</p>
+      <p>PageStar 在 Firefox、Chrome 和 Edge 中均声明不允许在隐私或无痕窗口中运行。</p>
+
+      <h2>保留与删除</h2>
+      <p>本地记录会保留到用户删除、清除扩展数据或卸载扩展为止。本地恢复点受数量和容量限制，并可在 PageStar 设置中删除。</p>
+      <p>删除本地同步配置不会删除已经存入第三方 WebDAV 或 GitHub 的快照；用户需要在所选服务中删除对应远端文件或 Gist。浏览器同步偏好和第三方远端数据的保留期限由相应服务控制。</p>
+
+      <h2>共享、出售、分析与广告</h2>
+      <p>开发者不会出售 PageStar 数据，不将其用于广告，不建立浏览画像，也不运营分析或遥测收集。PageStar 只会为实现用户请求的功能，将数据发送给用户选择的目标或上文说明的页面服务。对个人或敏感用户数据的访问，仅限于提供和改进 PageStar 的单一用户可见用途；开发者不会将其转移用于广告、信用评估、借贷或无关用途，也不会允许人工读取，除非用户为支持服务给予明确同意、出于安全或法律要求，或数据已经汇总并匿名化用于内部运营。</p>
+
+      <h2>安全</h2>
+      <p>远程同步使用 HTTPS。启用端到端加密后，PageStar 会在客户端使用 AES-256-GCM 加密同步快照；加密口令和恢复密钥不会上传。加密不会隐藏文件大小、时间戳、账户元数据或同步频率，也不能保护已经失陷且处于解锁状态的设备。远程凭据不会写入 PageStar 备份或同步快照。PageStar 会在导入前校验下载的快照，并为支持的同步操作维护本地恢复点。任何软件都无法保证绝对安全；用户应妥善保护浏览器配置、浏览器同步账户、同步密码、恢复密钥和远端服务凭据。</p>
+
+      <h2>变更与联系</h2>
+      <p>本政策如有重大变更，将更新生效日期并公开发布。如有隐私问题或请求，请联系 <a href="mailto:yingfc5000@outlook.com">yingfc5000@outlook.com</a>。</p>
+    </section>
+
+    <footer>PageStar · Privacy Policy · No analytics or tracking</footer>
+  </main>
+</body>
+</html>
