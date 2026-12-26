@@ -99,7 +99,7 @@
     <header>
       <h1>PageStar Privacy Policy</h1>
       <p class="subtitle">Privacy information for the PageStar browser extension</p>
-      <p class="effective-date">Effective date: September 10, 2026</p>
+      <p class="effective-date">PageStar 1.0.4 · Revised December 26, 2026</p>
       <nav aria-label="Language">
         <a href="#english" lang="en">English</a>
         <a href="#chinese" lang="zh-CN">中文</a>
@@ -107,95 +107,95 @@
     </header>
 
     <section id="english" lang="en">
-      <div class="summary">
-        PageStar is local-first. The developer operates no PageStar account,
-        analytics, advertising, or data-collection server. Optional remote sync
-        only uses a destination configured and approved by the user.
-      </div>
+      <p>PageStar helps you save and revisit web pages in Firefox, Chrome, and Edge. Local marking, notes, search, import and export work without a PageStar account or remote sync. The developer runs no data-collection, advertising or analytics service.</p>
 
-      <p>PageStar is a browser extension for Firefox, Google Chrome, and Microsoft Edge that saves page markers, notes, excerpts, image annotations, tags, and related page metadata.</p>
+      <div class="summary"><strong>Remote sync and end-to-end encryption are off by default. New plans inherit the library’s encryption setting. Without end-to-end encryption, the provider can read synced content and attachments.</strong> Check the plan’s encryption status before uploading. HTTPS protects data in transit. It does not prevent the receiving service from reading plaintext.</div>
 
-      <h2>Data stored by the extension</h2>
-      <p>PageStar can store the following data in the browser's extension profile:</p>
+      <h2>What stays in your browser</h2>
+
+      <p>PageStar stores URLs, titles, stars, excerpts, images, screenshots, notes, tags, folders, positions, timestamps, preferences, URL rules, export history and recovery points in your browser profile. It also stores connection settings and credentials for the services you configure. Private browsing is disabled for the extension.</p>
+
+      <p>Your browser may synchronize general preferences through your browser account under its own terms. PageStar keeps page content, attachments, remote credentials, recovery points and encryption keys out of the browser’s <code>storage.sync</code> area.</p>
+
+      <h2>When data leaves your device</h2>
+
+      <p>Firefox requests optional data permissions for sync. Chrome and Edge ask you to approve each plan in PageStar. Once authorized, manual and automatic sync can transfer saved URLs and titles, excerpts, notes, images and other attachments, tags, mark positions and interactions, selected settings, a random device ID and sync metadata. Your selected service receives snapshots, changes or files under its own terms. The developer receives none of this data.</p>
+
       <ul>
-        <li>Page URLs, titles, stars, notes, tags, folders, and ordering metadata.</li>
-        <li>Saved text excerpts, image excerpts, annotations, sticky-note content, positions, sizes, and timestamps.</li>
-        <li>Extension preferences, URL-normalization rules, export state, and local recovery points.</li>
-        <li>If remote sync is configured: the WebDAV URL and credentials, or the GitHub Gist ID, filename, and token.</li>
+        <li><strong>WebDAV</strong> uses your HTTPS server address and any required username, password or token.</li>
+        <li><strong>GitHub Gist</strong> uses the GitHub API with your Gist ID, filename and token. For truncated responses, PageStar fetches the full file from a validated HTTPS URL on <code>gist.githubusercontent.com</code> without the token.</li>
+        <li><strong>OneDrive</strong> uses Microsoft sign-in and Microsoft Graph to identify your account and access files in the app folder. PageStar reads your account ID and a display name, sign-in name or email. OAuth access and refresh tokens are stored separately on this device.</li>
+        <li><strong>Supabase</strong> uses your project URL, publishable key and account session to authenticate, store files and exchange updates with your project.</li>
       </ul>
-      <p>Saved page content and remote-sync credentials are stored locally. General extension preferences use the browser's <code>storage.sync</code> API. Depending on the browser and the user's account settings, Firefox, Chrome, or Edge may synchronize those preferences through the user's browser account under the browser provider's terms. Page content, image data, remote-sync credentials, recovery points, and encryption keys are not placed in <code>storage.sync</code> by PageStar.</p>
 
-      <h2>When data is transmitted</h2>
-      <p>PageStar does not transmit saved content to a server operated by the developer. Network transmission occurs only in these cases:</p>
-      <ol>
-        <li><strong>User-enabled remote sync.</strong> When the user enables WebDAV or GitHub Gist sync and grants the applicable data-transmission consent, PageStar sends a snapshot to the destination chosen by the user. Firefox uses its built-in data-collection permission prompt. Chrome and Edge use PageStar's in-product approval dialog before any remote-sync request. The snapshot can include page URLs and titles, saved excerpts and images, notes, tags, page interaction metadata, extension settings selected for sync, a random device identifier, and synchronization metadata. New sync profiles default to client-side end-to-end encryption; legacy profiles remain plaintext unless the user explicitly migrates them. Authentication information is sent only to the configured provider as needed to authenticate the request. WebDAV endpoints must use HTTPS. GitHub Gist requests use the GitHub HTTPS API; when the API truncates embedded file content, PageStar downloads the complete file from a validated HTTPS URL on <code>gist.githubusercontent.com</code> without forwarding the GitHub token.</li>
-        <li><strong>Page and PDF handling.</strong> PageStar may request the current or a saved page URL to identify a PDF or recover a missing page title. Such a request goes to that page's own server and may include cookies that the browser would normally send to that site.</li>
-      </ol>
-      <p>The destination services process requests under their own policies. GitHub Gist is governed by GitHub's privacy terms, and a user-provided WebDAV service by that service's operator.</p>
+      <p>PageStar may also request a current or saved page to recognize a PDF or recover a missing title. The page’s server may receive the cookies your browser normally sends to that site.</p>
 
-      <h2>Permissions and user control</h2>
-      <p>Local marking, notes, search, overview, import, and export work without granting remote-sync data permissions.</p>
-      <p>Remote sync is off by default. Firefox displays its data-transmission permission request when the user first enables it; Chrome and Edge display PageStar's detailed approval dialog. If consent is declined or later revoked, PageStar blocks manual and automatic remote-sync network access and disables the saved sync schedule. Users can also turn off sync, remove local sync profiles and credentials, delete individual records and recovery points, clear PageStar data, or uninstall the extension.</p>
-      <p>PageStar declares private/incognito browsing as not allowed in Firefox, Chrome, and Edge.</p>
+      <h2>Encryption and backups</h2>
 
-      <h2>Retention and deletion</h2>
-      <p>Local records remain until the user deletes them, clears the extension's data, or removes the extension. Local recovery points are limited by count and size and can be deleted from PageStar settings.</p>
-      <p>Removing a local remote-sync profile does not delete a snapshot already stored by a third-party WebDAV or GitHub service. The user must delete that remote file or Gist through the selected provider. Retention of browser-synchronized preferences and third-party remote data is controlled by the respective service.</p>
+      <p>When end-to-end encryption is enabled, PageStar encrypts sync content on the device before transfer. The service may still see account and device identifiers, file sizes, timestamps and sync frequency. Encrypted key material may be stored remotely. The sync passphrase and recovery key are kept off the sync service. Protect your browser profile, any remembered keys and your recovery file. Encryption cannot protect an unlocked device from someone who controls it.</p>
 
-      <h2>Sharing, sale, analytics, and advertising</h2>
-      <p>The developer does not sell PageStar data, use it for advertising, build browsing profiles, or operate analytics or telemetry collection. PageStar shares data only with the destination selected by the user or with the page services described above to provide the requested feature. Access to personal or sensitive user data is limited to providing and improving PageStar's single user-facing purpose. The developer does not transfer it for advertising, creditworthiness, lending, or unrelated purposes, and does not permit humans to read it except where the user gives specific consent for support, where required for security or law, or where data has been aggregated and anonymized for internal operations. PageStar's use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+      <p>A sync setting does not automatically protect local exports. A full device clone can include sensitive sync configuration. Store backups securely and choose their protection separately.</p>
 
-      <h2>Security</h2>
-      <p>Remote synchronization uses HTTPS. When end-to-end encryption is enabled, PageStar encrypts snapshot content on the client with AES-256-GCM; the password and recovery key are not uploaded. Encryption does not hide file size, timestamps, account metadata, or sync frequency, and it does not protect an already compromised unlocked device. Remote credentials are excluded from PageStar backup and synchronization snapshots. PageStar validates downloaded snapshots before import and maintains local recovery points for supported sync operations. No software can guarantee absolute security; users should protect their browser profile, browser-sync account, sync password, recovery key, and remote-provider credentials.</p>
+      <h2>Your choices and retention</h2>
 
-      <h2>Changes and contact</h2>
-      <p>Material changes to this policy will be published with a new effective date. Questions or privacy requests can be sent to <a href="mailto:yingfc5000@outlook.com">yingfc5000@outlook.com</a>.</p>
+      <p>Declining or revoking permission blocks manual and automatic sync for the affected plans. You can turn off sync, disconnect an account, remove a plan or revoke access with the provider. Local records remain until deleted, cleared or uninstalled. You can delete recovery points in Settings. They are also limited by count and size.</p>
+
+      <p>Removing a plan or the extension does not delete previously uploaded data or downloaded backups. Delete remote files and records at the provider and remove exported files separately. The browser and remote providers control retention on their services.</p>
+
+      <h2>Chrome Web Store Limited Use disclosure</h2>
+
+      <p>PageStar’s use of information follows the Chrome Web Store User Data Policy, including the Limited Use requirements. Data access and transfer are limited to providing and improving PageStar’s user-facing features. The developer does not sell data, use it for advertising, creditworthiness or lending, build browsing profiles, or collect telemetry. Human access is limited to support with explicit consent, security or legal needs, or aggregated and anonymized internal operations.</p>
+
+      <h2>Contact</h2>
+
+      <p>For privacy questions or requests, contact <a href="mailto:yingfc5000@outlook.com">yingfc5000@outlook.com</a>. Material changes will be published with a revised date.</p>
     </section>
 
     <section id="chinese" lang="zh-CN">
       <h1>PageStar 隐私政策</h1>
-      <p class="effective-date">生效日期：2026 年 9 月 10 日</p>
-      <div class="summary">
-        PageStar 采用本地优先设计。开发者不运营 PageStar 账户、分析、广告或数据收集服务器。可选远程同步仅使用用户自行配置并明确授权的目标服务。
-      </div>
+      <p class="effective-date">PageStar 1.0.4 · 2026 年 12 月 26 日修订</p>
+      <p>PageStar 帮助你在 Firefox、Chrome 和 Edge 中保存和回看网页。本地标记、便签、搜索、导入和导出都无需 PageStar 账户或远程同步。开发者不运营数据收集、广告或分析服务。</p>
 
-      <p>PageStar 是一款适用于 Firefox、Google Chrome 和 Microsoft Edge 的浏览器扩展，用于保存页面标记、便签、网页摘录、图片标注、标签及相关页面元数据。</p>
+      <div class="summary"><strong>远程同步和端到端加密默认关闭。新方案沿用当前资料库的加密设置。未启用端到端加密时，服务商可以读取同步内容和附件。</strong>上传前请核对方案的加密状态。HTTPS 保护传输过程，接收服务仍能读取收到的明文。</div>
 
-      <h2>扩展保存的数据</h2>
-      <p>PageStar 可在浏览器的扩展配置中保存：</p>
+      <h2>浏览器中保存的数据</h2>
+
+      <p>PageStar 在浏览器配置中保存网址、标题、星标、摘录、图片、截图、便签、标签、文件夹、位置、时间戳、偏好、网址规则、导出历史和恢复点，并保存你所配置服务的连接设置和凭据。扩展不在隐私或无痕窗口运行。</p>
+
+      <p>浏览器可能按其服务条款和账户设置同步一般偏好。PageStar 不会把网页内容、附件、远程凭据、恢复点或加密密钥写入浏览器的 <code>storage.sync</code>。</p>
+
+      <h2>数据何时离开设备</h2>
+
+      <p>Firefox 会请求同步所需的可选数据权限。Chrome 和 Edge 会在 PageStar 中逐个方案请求授权。授权后，手动和自动同步可以传输保存的网址和标题、摘录、便签、图片等附件、标签、标记位置和交互信息、所选设置、随机设备标识及同步元数据。你选择的服务按其条款接收快照、变更或文件。开发者不会收到这些数据。</p>
+
       <ul>
-        <li>页面地址、标题、星标、笔记、标签、文件夹和排序信息。</li>
-        <li>文本摘录、图片摘录与标注、便签内容、位置、大小和时间戳。</li>
-        <li>扩展设置、URL 规范化规则、导出状态和本地恢复点。</li>
-        <li>配置远程同步时的 WebDAV 地址与凭据，或 GitHub Gist ID、文件名与 Token。</li>
+        <li><strong>WebDAV</strong> 使用你的 HTTPS 服务器地址以及服务要求的用户名、密码或令牌。</li>
+        <li><strong>GitHub Gist</strong> 使用 GitHub API、Gist ID、文件名和令牌。如果响应被截断，PageStar 会从经校验的 <code>gist.githubusercontent.com</code> HTTPS 地址获取完整文件，不携带令牌。</li>
+        <li><strong>OneDrive</strong> 通过 Microsoft 登录和 Microsoft Graph 识别账户并访问应用文件夹中的文件。PageStar 读取账户 ID 和显示名称、登录名或邮箱。OAuth 访问令牌和刷新令牌单独保存在本设备。</li>
+        <li><strong>Supabase</strong> 使用你的项目地址、公开密钥和账户会话进行身份验证，在该项目中存储文件和交换更新。</li>
       </ul>
-      <p>页面内容和远程同步凭据保存在本机。一般扩展设置使用浏览器的 <code>storage.sync</code> API；根据浏览器及用户的账户设置，Firefox、Chrome 或 Edge 可能依照相应浏览器服务商的条款，通过用户的浏览器账户同步这些偏好。PageStar 不会把页面内容、图片数据、远程同步凭据、本地恢复点或加密密钥写入 <code>storage.sync</code>。</p>
 
-      <h2>数据何时会被传输</h2>
-      <p>PageStar 不会把保存的数据发送到开发者运营的服务器。仅在以下情况下发生网络传输：</p>
-      <ol>
-        <li><strong>用户启用远程同步。</strong> 用户配置 WebDAV 或 GitHub Gist 并授予相应的数据传输同意后，PageStar 会向用户选择的目标发送同步快照。Firefox 使用浏览器内建的数据收集权限提示；Chrome 和 Edge 会在首次远程同步请求前显示 PageStar 应用内授权对话框。快照可能包含页面地址与标题、摘录与图片、便签、标签、页面交互元数据、用户选择同步的扩展设置、随机设备标识和同步元数据。新建同步配置默认使用客户端端到端加密；已有配置保持明文，除非用户显式迁移。认证信息只会在鉴权所需时发送给所配置的服务。WebDAV 必须使用 HTTPS，GitHub Gist 使用 GitHub HTTPS API；当 API 截断内嵌文件内容时，PageStar 会从经过校验的 <code>gist.githubusercontent.com</code> HTTPS 地址下载完整文件，并且不会转发 GitHub Token。</li>
-        <li><strong>页面与 PDF 处理。</strong> PageStar 可能请求当前页面或已保存页面的地址，以识别 PDF 或恢复缺失的页面标题。请求发往该页面自身的服务器，并可能包含浏览器通常会向该网站发送的 Cookie。</li>
-      </ol>
-      <p>目标服务按其自身政策处理请求，包括 GitHub 和用户自行选择的 WebDAV 服务商。</p>
+      <p>为识别 PDF 或补全缺失标题，PageStar 还可能请求当前网页或已保存的网址。该网站的服务器可能收到浏览器通常会发送给它的 Cookie。</p>
 
-      <h2>权限与用户控制</h2>
-      <p>本地标记、便签、搜索、总览、导入和导出无需授予远程同步数据权限。</p>
-      <p>远程同步默认关闭。用户首次启用时，Firefox 会显示数据传输权限请求，Chrome 和 Edge 会显示 PageStar 的详细应用内授权对话框。若用户拒绝或之后撤销同意，PageStar 会阻止手动及自动远程同步的网络访问，并停用已保存的同步计划。用户还可关闭同步、删除本地同步配置与凭据、删除单条 PageStar 数据及恢复点、清除全部数据或卸载扩展。</p>
-      <p>PageStar 在 Firefox、Chrome 和 Edge 中均声明不允许在隐私或无痕窗口中运行。</p>
+      <h2>加密与备份</h2>
 
-      <h2>保留与删除</h2>
-      <p>本地记录会保留到用户删除、清除扩展数据或卸载扩展为止。本地恢复点受数量和容量限制，并可在 PageStar 设置中删除。</p>
-      <p>删除本地同步配置不会删除已经存入第三方 WebDAV 或 GitHub 的快照；用户需要在所选服务中删除对应远端文件或 Gist。浏览器同步偏好和第三方远端数据的保留期限由相应服务控制。</p>
+      <p>启用端到端加密后，PageStar 在本机加密同步内容再传输。服务商仍可能看到账户和设备标识、文件大小、时间戳及同步频率。远端可保存受加密保护的密钥材料。同步口令和恢复密钥不会上传到同步服务。请保护浏览器配置、记住的密钥及恢复文件。有人控制已解锁的设备时，加密无法阻止其访问数据。</p>
 
-      <h2>共享、出售、分析与广告</h2>
-      <p>开发者不会出售 PageStar 数据，不将其用于广告，不建立浏览画像，也不运营分析或遥测收集。PageStar 只会为实现用户请求的功能，将数据发送给用户选择的目标或上文说明的页面服务。对个人或敏感用户数据的访问，仅限于提供和改进 PageStar 的单一用户可见用途；开发者不会将其转移用于广告、信用评估、借贷或无关用途，也不会允许人工读取，除非用户为支持服务给予明确同意、出于安全或法律要求，或数据已经汇总并匿名化用于内部运营。PageStar 对信息的使用遵守 Chrome 网上应用店用户数据政策，包括 Limited Use（有限使用）要求。</p>
+      <p>同步加密不会自动保护本地导出文件。完整设备克隆可能包含敏感的同步配置。请单独选择备份保护方式，妥善保存备份。</p>
 
-      <h2>安全</h2>
-      <p>远程同步使用 HTTPS。启用端到端加密后，PageStar 会在客户端使用 AES-256-GCM 加密同步快照；加密口令和恢复密钥不会上传。加密不会隐藏文件大小、时间戳、账户元数据或同步频率，也不能保护已经失陷且处于解锁状态的设备。远程凭据不会写入 PageStar 备份或同步快照。PageStar 会在导入前校验下载的快照，并为支持的同步操作维护本地恢复点。任何软件都无法保证绝对安全；用户应妥善保护浏览器配置、浏览器同步账户、同步密码、恢复密钥和远端服务凭据。</p>
+      <h2>用户控制与保留期限</h2>
 
-      <h2>变更与联系</h2>
-      <p>本政策如有重大变更，将更新生效日期并公开发布。如有隐私问题或请求，请联系 <a href="mailto:yingfc5000@outlook.com">yingfc5000@outlook.com</a>。</p>
+      <p>拒绝或撤销权限会阻止相应方案的手动及自动同步。你可以关闭同步、断开账户、删除方案或在服务商处撤销授权。本地记录会保留到你删除记录、清除数据或卸载扩展。恢复点有数量和容量限制，也可在设置中手动删除。</p>
+
+      <p>删除方案或卸载扩展不会清除已上传的数据或已下载的备份。请在相应服务中删除远端文件和记录，并单独删除导出文件。浏览器及远程服务商决定各自服务上的保留期限。</p>
+
+      <h2>Chrome 网上应用店有限使用声明</h2>
+
+      <p>PageStar 对信息的使用遵守 Chrome 网上应用店用户数据政策，包括有限使用要求。数据访问和传输仅用于提供和改进用户可见的功能。开发者不出售数据，不用于广告、信用评估或借贷，不建立浏览画像，也不收集遥测。人工访问仅限于经明确授权的支持服务、安全或法律需要，或对汇总且匿名化数据的内部处理。</p>
+
+      <h2>联系方式</h2>
+
+      <p>如有隐私问题或请求，请联系 <a href="mailto:yingfc5000@outlook.com">yingfc5000@outlook.com</a>。政策有重大变更时会更新日期并公布。</p>
     </section>
 
     <footer>PageStar · Privacy Policy · No analytics or tracking</footer>
