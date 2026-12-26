@@ -113,22 +113,29 @@
 
       <h2>What stays in your browser</h2>
 
-      <p>PageStar stores URLs, titles, stars, excerpts, images, screenshots, notes, tags, folders, positions, timestamps, preferences, URL rules, export history and recovery points in your browser profile. It also stores connection settings and credentials for the services you configure. Private browsing is disabled for the extension.</p>
+      <p>PageStar stores URLs, titles, stars, excerpts, images, screenshots, notes, tags, folders, positions, timestamps, settings, URL rules, export history and recovery points in your browser profile. It also stores the connection settings and credentials you save. Private browsing is disabled for the extension.</p>
+
+      <p>With download permission, PageStar can export backups and download original PDFs. Settings reads the filename of the most recent completed download to preview the backup directory locally. Scheduled tasks also maintain local caches and empty expired trash.</p>
 
       <p>Your browser may synchronize general preferences through your browser account under its own terms. PageStar keeps page content, attachments, remote credentials, recovery points and encryption keys out of the browser’s <code>storage.sync</code> area.</p>
 
       <h2>When data leaves your device</h2>
 
-      <p>Firefox requests optional data permissions for sync. Chrome and Edge ask you to approve each plan in PageStar. Once authorized, manual and automatic sync can transfer saved URLs and titles, excerpts, notes, images and other attachments, tags, mark positions and interactions, selected settings, a random device ID and sync metadata. Your selected service receives snapshots, changes or files under its own terms. The developer receives none of this data.</p>
+      <p>Firefox asks for optional data permissions that apply across plans. Chrome and Edge ask you to approve each plan in PageStar. For a new or changed destination in Chrome or Edge, approval for a connection test covers only that test.</p>
+
+      <p>Even before sync is enabled, signing in or testing a connection can send credentials to the selected service. A test checks access and may query the project schema. It does not upload notes or attachments. Declining the prompt stops the test.</p>
+
+      <p>Authorized manual or automatic sync can transfer saved URLs and titles, excerpts, notes, images and attachments, tags, mark positions and interactions, selected settings, a random device ID and sync metadata. The provider receives snapshots, changes or files under its own terms. The developer receives none of this data.</p>
 
       <ul>
         <li><strong>WebDAV</strong> uses your HTTPS server address and any required username, password or token.</li>
-        <li><strong>GitHub Gist</strong> uses the GitHub API with your Gist ID, filename and token. For truncated responses, PageStar fetches the full file from a validated HTTPS URL on <code>gist.githubusercontent.com</code> without the token.</li>
-        <li><strong>OneDrive</strong> uses Microsoft sign-in and Microsoft Graph to identify your account and access files in the app folder. PageStar reads your account ID and a display name, sign-in name or email. OAuth access and refresh tokens are stored separately on this device.</li>
-        <li><strong>Supabase</strong> uses your project URL, publishable key and account session to authenticate, store files and exchange updates with your project.</li>
+        <li><strong>GitHub Gist</strong> uses your Gist ID and token for Git over HTTPS at <code>gist.github.com</code>. Some writes use the GitHub API at <code>api.github.com</code>.</li>
+        <li><strong>OneDrive</strong> uses Microsoft sign-in and Microsoft Graph to read your account ID and display name, sign-in name or email, and to access files in the app folder. OAuth tokens are stored separately on this device.</li>
+        <li><strong>Supabase</strong> uses your project URL and publishable key. Saving the plan stores your email and password locally. Login sends them to your project, which returns a session for file transfers and updates.</li>
+        <li><strong>Google Drive</strong> is available only for existing plans. Reconnecting uses Google sign-in, your account ID and email, and access to the app’s private data folder.</li>
       </ul>
 
-      <p>PageStar may also request a current or saved page to recognize a PDF or recover a missing title. The page’s server may receive the cookies your browser normally sends to that site.</p>
+      <p>PageStar may request a page or PDF to detect, display or download a PDF or recover a title. Title recovery may open a temporary background tab. Image previews may load the original image from its site or CDN. These sites may receive cookies according to your browser settings.</p>
 
       <h2>Encryption and backups</h2>
 
@@ -138,7 +145,9 @@
 
       <h2>Your choices and retention</h2>
 
-      <p>Declining or revoking permission blocks manual and automatic sync for the affected plans. You can turn off sync, disconnect an account, remove a plan or revoke access with the provider. Local records remain until deleted, cleared or uninstalled. You can delete recovery points in Settings. They are also limited by count and size.</p>
+      <p>Declining or revoking permission blocks manual and automatic sync for affected plans. You can disable sync, disconnect an account, remove a plan or revoke provider access. Local data remains until deleted, cleared or uninstalled. You can delete recovery points in Settings. Their count and size are limited.</p>
+
+      <p>Recoverable annotations in Trash can sync, including their text and deletion time. Local trash is cleared after 30 days by default. You can change this in Settings. This period does not determine how long providers keep copies.</p>
 
       <p>Removing a plan or the extension does not delete previously uploaded data or downloaded backups. Delete remote files and records at the provider and remove exported files separately. The browser and remote providers control retention on their services.</p>
 
@@ -160,22 +169,29 @@
 
       <h2>浏览器中保存的数据</h2>
 
-      <p>PageStar 在浏览器配置中保存网址、标题、星标、摘录、图片、截图、便签、标签、文件夹、位置、时间戳、偏好、网址规则、导出历史和恢复点，并保存你所配置服务的连接设置和凭据。扩展不在隐私或无痕窗口运行。</p>
+      <p>PageStar 在浏览器配置中保存网址、标题、星标、摘录、图片、截图、便签、标签、文件夹、位置、时间戳、设置、网址规则、导出历史和恢复点，也会保存你配置的连接设置和凭据。扩展不在隐私或无痕窗口运行。</p>
+
+      <p>获得下载权限后，PageStar 可以导出备份和下载原始 PDF。设置页会读取最近一次已完成下载的文件名，仅用于在本机预览备份目录。定时任务还会维护本地缓存和清理回收站中过期的内容。</p>
 
       <p>浏览器可能按其服务条款和账户设置同步一般偏好。PageStar 不会把网页内容、附件、远程凭据、恢复点或加密密钥写入浏览器的 <code>storage.sync</code>。</p>
 
       <h2>数据何时离开设备</h2>
 
-      <p>Firefox 会请求同步所需的可选数据权限。Chrome 和 Edge 会在 PageStar 中逐个方案请求授权。授权后，手动和自动同步可以传输保存的网址和标题、摘录、便签、图片等附件、标签、标记位置和交互信息、所选设置、随机设备标识及同步元数据。你选择的服务按其条款接收快照、变更或文件。开发者不会收到这些数据。</p>
+      <p>Firefox 会请求可选数据权限，授权适用于所有同步方案。Chrome 和 Edge 通过 PageStar 逐个方案请求授权。对于新建或更换目标的方案，Chrome 和 Edge 的连接测试确认仅对本次测试有效。</p>
+
+      <p>即使尚未启用同步，登录或测试连接也可能向所选服务发送凭据。测试会检查访问权限，也可能查询项目的数据库结构。测试不会上传便签或附件。拒绝确认会停止本次测试。</p>
+
+      <p>授权后，手动或自动同步可传输已保存的网址和标题、摘录、便签、图片和附件、标签、标记位置和交互信息、所选设置、随机设备标识及同步元数据。所选服务按其条款接收快照、变更或文件。开发者不会收到这些数据。</p>
 
       <ul>
         <li><strong>WebDAV</strong> 使用你的 HTTPS 服务器地址以及服务要求的用户名、密码或令牌。</li>
-        <li><strong>GitHub Gist</strong> 使用 GitHub API、Gist ID、文件名和令牌。如果响应被截断，PageStar 会从经校验的 <code>gist.githubusercontent.com</code> HTTPS 地址获取完整文件，不携带令牌。</li>
-        <li><strong>OneDrive</strong> 通过 Microsoft 登录和 Microsoft Graph 识别账户并访问应用文件夹中的文件。PageStar 读取账户 ID 和显示名称、登录名或邮箱。OAuth 访问令牌和刷新令牌单独保存在本设备。</li>
-        <li><strong>Supabase</strong> 使用你的项目地址、公开密钥和账户会话进行身份验证，在该项目中存储文件和交换更新。</li>
+        <li><strong>GitHub Gist</strong> 使用你的 Gist ID 和令牌，通过 HTTPS 访问 <code>gist.github.com</code> 上的 Git 仓库。部分写入使用 <code>api.github.com</code> 上的 GitHub API。</li>
+        <li><strong>OneDrive</strong> 通过 Microsoft 登录和 Microsoft Graph 读取账户 ID 和显示名称、登录名或邮箱，并访问应用文件夹中的文件。OAuth 令牌单独保存在本设备。</li>
+        <li><strong>Supabase</strong> 使用你的项目地址和公开密钥。保存方案时会将邮箱和密码保存在本机。登录时会将它们发送至你的项目，项目返回的会话用于传输文件和交换更新。</li>
+        <li><strong>Google Drive</strong> 仅供已有方案使用。重新连接时会通过 Google 登录，使用账户 ID 和邮箱，并访问应用专用数据文件夹。</li>
       </ul>
 
-      <p>为识别 PDF 或补全缺失标题，PageStar 还可能请求当前网页或已保存的网址。该网站的服务器可能收到浏览器通常会发送给它的 Cookie。</p>
+      <p>为识别、显示或下载 PDF，或补全标题，PageStar 可能请求网页或 PDF。补全标题时可能临时打开后台标签页。预览图片时可能从原网站或内容分发网络加载原图。浏览器可能根据你的设置向这些网站发送 Cookie。</p>
 
       <h2>加密与备份</h2>
 
@@ -185,7 +201,9 @@
 
       <h2>用户控制与保留期限</h2>
 
-      <p>拒绝或撤销权限会阻止相应方案的手动及自动同步。你可以关闭同步、断开账户、删除方案或在服务商处撤销授权。本地记录会保留到你删除记录、清除数据或卸载扩展。恢复点有数量和容量限制，也可在设置中手动删除。</p>
+      <p>拒绝或撤销权限会阻止相应方案的手动及自动同步。你可以关闭同步、断开账户、删除方案或在服务商处撤销授权。本地数据会保留到你删除记录、清除数据或卸载扩展。恢复点有数量和容量限制，也可在设置中手动删除。</p>
+
+      <p>回收站中仍可恢复的标注也能同步，包括正文和删除时间。本地回收站默认在 30 天后清理，你可以在设置中修改。服务商保留副本的时间不受此期限约束。</p>
 
       <p>删除方案或卸载扩展不会清除已上传的数据或已下载的备份。请在相应服务中删除远端文件和记录，并单独删除导出文件。浏览器及远程服务商决定各自服务上的保留期限。</p>
 
